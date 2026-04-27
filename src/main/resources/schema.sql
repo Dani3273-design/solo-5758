@@ -1,19 +1,19 @@
 -- 学生表
 CREATE TABLE IF NOT EXISTS student (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    age INTEGER,
-    gender TEXT,
-    email TEXT
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    gender VARCHAR(10),
+    email VARCHAR(100)
 );
 
 -- 成绩表
 CREATE TABLE IF NOT EXISTS score (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    student_id INTEGER NOT NULL,
-    subject TEXT NOT NULL,
-    score REAL,
-    exam_date TEXT,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    subject VARCHAR(50) NOT NULL,
+    score DECIMAL(5,2),
+    exam_date DATE,
     FOREIGN KEY (student_id) REFERENCES student(id)
 );
 
