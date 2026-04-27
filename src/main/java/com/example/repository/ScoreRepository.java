@@ -36,7 +36,7 @@ public class ScoreRepository {
         if (score.getId() == null) {
             String sql = "INSERT INTO score (student_id, subject, score, exam_date) VALUES (?, ?, ?, ?)";
             jdbcTemplate.update(sql, score.getStudentId(), score.getSubject(), score.getScore(), score.getExamDate());
-            Long id = jdbcTemplate.queryForObject("SELECT last_insert_rowid()", Long.class);
+            Long id = jdbcTemplate.queryForObject("SELECT LAST_INSERT_ID()", Long.class);
             score.setId(id);
             return score;
         } else {

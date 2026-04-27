@@ -31,7 +31,7 @@ public class StudentRepository {
         if (student.getId() == null) {
             String sql = "INSERT INTO student (name, age, gender, email) VALUES (?, ?, ?, ?)";
             jdbcTemplate.update(sql, student.getName(), student.getAge(), student.getGender(), student.getEmail());
-            Long id = jdbcTemplate.queryForObject("SELECT last_insert_rowid()", Long.class);
+            Long id = jdbcTemplate.queryForObject("SELECT LAST_INSERT_ID()", Long.class);
             student.setId(id);
             return student;
         } else {
